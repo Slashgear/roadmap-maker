@@ -9,4 +9,3 @@ dist
 *.sqlite
 server/__mocks__
 server/api/openapi.test.ts
-vitest.config.ts
