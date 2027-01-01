@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach } from 'bun:test'
 import { Hono } from 'hono'
 import { createTestSql } from '../__mocks__/pg-setup'
 import { applySchema } from '../db/init'

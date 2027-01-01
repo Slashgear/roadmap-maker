@@ -324,7 +324,7 @@ Each entity carries an integer `version` that increments on every write. In team
 | Server           | [Hono](https://hono.dev) (static serving + team API)                                                             |
 | DB (team mode)   | [PostgreSQL](https://postgresql.org) via [`postgres`](https://github.com/porsager/postgres) (optimistic locking) |
 | Real-time (team) | Server-Sent Events (SSE)                                                                                         |
-| Tests            | [Vitest](https://vitest.dev) + real PostgreSQL (Docker)                                                          |
+| Tests            | [bun test](https://bun.com/docs/test) + real PostgreSQL (Docker)                                                 |
 
 ---
 

@@ -8,7 +8,7 @@ Thank you for your interest in contributing. This document explains how to set u
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) >= 1.1
+- [Bun](https://bun.sh) >= 1.5.0
 - [Docker](https://docker.com) (required for tests and team mode)
 - Git
 
@@ -47,10 +47,10 @@ DATABASE_URL=postgres://roadmaps:roadmaps@localhost:5432/roadmaps \
 
 ### Stack
 
-| Layer              | Tool                                 | Description                                                   |
-| ------------------ | ------------------------------------ | ------------------------------------------------------------- |
-| Unit / integration | [Vitest](https://vitest.dev)         | Tests all REST API endpoints end-to-end through Hono handlers |
-| E2E                | [Playwright](https://playwright.dev) | Full browser tests against the team app (Chromium)            |
+| Layer              | Tool                                  | Description                                                   |
+| ------------------ | ------------------------------------- | ------------------------------------------------------------- |
+| Unit / integration | [bun test](https://bun.com/docs/test) | Tests all REST API endpoints end-to-end through Hono handlers |
+| E2E                | [Playwright](https://playwright.dev)  | Full browser tests against the team app (Chromium)            |
 
 The unit tests talk to a **real PostgreSQL** database — no mocks, no in-memory shim. This ensures the SQL queries, optimistic locking, and HTTP responses all behave exactly as in production.
 
@@ -136,14 +136,13 @@ roadmap-maker/
 │   │   └── pg-setup.ts       # createTestSql() — test database helper
 │   └── api/
 │       ├── openapi.ts        # API factory + all REST routes + OpenAPI spec + Swagger UI
-│       └── openapi.test.ts   # Vitest tests for all endpoints
+│       └── openapi.test.ts   # Tests for all endpoints
 ├── e2e/                      # Playwright test files
 ├── examples/                 # Example roadmap JSON files
 ├── docker-compose.yml        # Local PostgreSQL + optional app services
 ├── Dockerfile                # Static mode image
 ├── Dockerfile.team           # Team mode image (PostgreSQL)
 ├── vite.config.ts            # Vite config — injects __APP_MODE__ and __APP_VERSION__
-├── vitest.config.ts          # Vitest config — runs server/**/*.test.ts
 └── package.json
 ```
 
@@ -158,12 +157,12 @@ roadmap-maker/
 | `bun run build:team`  | Team build → `./public-team`                                                |
 | `bun run server`      | Start Hono server (static mode)                                             |
 | `bun run server:team` | Start Hono server (PostgreSQL mode, requires `AUTH_TOKEN` + `DATABASE_URL`) |
-| `bun run test`        | Run Vitest tests (requires `DATABASE_URL`)                                  |
-| `bun run test:watch`  | Run Vitest in watch mode                                                    |
+| `bun run test`        | Run unit tests (requires `DATABASE_URL`)                                    |
+| `bun run test:watch`  | Run unit tests in watch mode                                                |
 | `bun run test:e2e`    | Run Playwright E2E tests                                                    |
 | `bun run test:e2e:ui` | Run Playwright in interactive UI mode                                       |
-| `bun run lint`        | Oxlint on `client/`                                                         |
-| `bun run fmt`         | Auto-format with oxfmt                                                      |
+| `bun run lint:check`  | `bun lint` on `client/`                                                     |
+| `bun run fmt`         | Auto-format with `bun fmt`                                                  |
 | `bun run fmt:check`   | Check formatting (no writes)                                                |
 | `bun run typecheck`   | TypeScript type check                                                       |
 
@@ -175,7 +174,7 @@ Always run these before committing:
 
 ```bash
 bun run fmt:check   # or: bun run fmt  (to auto-fix)
-bun run lint
+bun run lint:check
 bunx tsc --noEmit
 DATABASE_URL=postgres://roadmaps:roadmaps@localhost:5432/roadmaps bun run test
 ```
@@ -294,7 +293,7 @@ The CI then runs all checks (format, lint, typecheck, unit tests, E2E). Once mer
 - Keep components small and focused. Extract logic into helpers when a component grows complex.
 - API routes follow REST conventions. Use the correct HTTP verbs and status codes.
 - All database queries use the `postgres` tagged template API — never concatenate user input into SQL strings.
-- Formatting is handled by [oxfmt](https://github.com/oxc-project/oxc). Run `bun run fmt` before pushing.
+- Formatting is handled by [bun fmt](https://bun.com/docs/format). Run `bun run fmt` before pushing.
 
 ---
 

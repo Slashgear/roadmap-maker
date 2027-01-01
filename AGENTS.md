@@ -21,7 +21,7 @@ bun run fmt:check
 bun run fmt
 
 # Lint (must pass before pushing)
-bun run lint
+bun run lint:check
 
 # Auto-fix lint issues
 bun run lint:fix
@@ -44,7 +44,7 @@ Run these in order — all three must pass, and CI will enforce them:
 
 ```bash
 bun run fmt:check   # formatting
-bun run lint        # linting
+bun run lint:check  # linting
 bunx tsc --noEmit   # types
 ```
 
