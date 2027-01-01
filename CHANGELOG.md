@@ -1,5 +1,11 @@
 # @slashgear/roadmap-maker
 
+## 1.13.3
+
+### Patch Changes
+
+- 0ceb319: Update dependencies to fix known security vulnerabilities
+
 ## 1.13.2
 
 ### Patch Changes
