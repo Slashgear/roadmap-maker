@@ -47,13 +47,14 @@ Task {
 ```
 
 **TaskStatus values:**
-| Value | Meaning | Visual |
-|-------|---------|--------|
-| `confirmed` | Planned and confirmed | Solid green bar |
-| `started` | Currently in progress | Solid blue bar |
-| `pending` | On hold / unclear | Diagonal orange stripes |
-| `critical` | Blocking / at risk | Solid red bar |
-| `done` | Completed | Solid gray bar |
+
+| Value       | Meaning               | Visual                  |
+| ----------- | --------------------- | ----------------------- |
+| `confirmed` | Planned and confirmed | Solid green bar         |
+| `started`   | Currently in progress | Solid blue bar          |
+| `pending`   | On hold / unclear     | Diagonal orange stripes |
+| `critical`  | Blocking / at risk    | Solid red bar           |
+| `done`      | Completed             | Solid gray bar          |
 
 **SectionColor palette** (12 choices):
 `orange` `purple` `cyan` `green` `pink` `blue` `amber` `indigo` `lime` `rose` `teal` `slate`
