@@ -144,20 +144,32 @@ jobs:
     environment: production
     env:
       SCW_DEFAULT_REGION: fr-par
+      SCW_CLI_VERSION: 2.70.0
+      SCW_CLI_SHA256: d43b2f7bab33f331f4d92a116333ede361cca465a77c9383f9537412fe795d42
 
     steps:
       - name: Install Scaleway CLI
         run: |
-          curl -fsSL https://raw.githubusercontent.com/scaleway/scaleway-cli/master/scripts/get.sh | sh
+          curl -fsSL -o scw "https://github.com/scaleway/scaleway-cli/releases/download/v${SCW_CLI_VERSION}/scaleway-cli_${SCW_CLI_VERSION}_linux_amd64"
+          echo "${SCW_CLI_SHA256}  scw" | sha256sum --check
+          sudo install -m 755 scw /usr/local/bin/scw
 
       - name: Deploy to Scaleway Serverless Container
-        run: |
-          scw container container update ${{ secrets.SCW_CONTAINER_ID }} \
-            registry-image=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]'):${{ github.sha }} \
-            region=${{ env.SCW_DEFAULT_REGION }} \
-            redeploy=true
         env:
           SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
           SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
           SCW_DEFAULT_ORGANIZATION_ID: ${{ secrets.SCW_ORGANIZATION_ID }}
           SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_PROJECT_ID }}
+          CONTAINER_ID: ${{ secrets.SCW_CONTAINER_ID }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          timeout 600 scw container container update "$CONTAINER_ID" \
+            region="$SCW_DEFAULT_REGION" \
+            image="$IMAGE" \
+            --wait > /dev/null
+
+          scw container container get "$CONTAINER_ID" region="$SCW_DEFAULT_REGION" -o json > container.json
+          STATUS=$(jq -r '.status' container.json)
+          DEPLOYED=$(jq -r '.image' container.json)
+          echo "Status: $STATUS, image: $DEPLOYED"
+          [ "$STATUS" = "ready" ] && [ "$DEPLOYED" = "$IMAGE" ]
