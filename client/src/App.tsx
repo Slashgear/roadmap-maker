@@ -4,6 +4,7 @@ import type { ComponentChildren } from 'preact'
 import type { Roadmap, Section, Task, ModalState } from './types'
 import { STATUS_COLOR, STATUS_LABEL, TASK_STATUSES, getBarStyle, getDiamondStyle } from './types'
 import { slugify, getSlugFromHash, defaultViewDates } from './lib/utils'
+import { addSharedRoadmap } from './lib/sharedImport'
 import { useExport } from './hooks/useExport'
 import { DropdownItem, DropdownSeparator } from './components/Dropdown'
 const EXAMPLES: Array<{ slug: string; title: string; subtitle: string | null }> = [
@@ -169,22 +170,26 @@ export default function App() {
 
   // ── Shared URL import ─────────────────────────────────────────────────────
 
+  function importShared(shared: Roadmap) {
+    const { roadmaps: updated, active } = addSharedRoadmap(roadmaps, shared)
+    // Drop the share parameter first, so that a reload does not import again
+    const url = new URL(window.location.href)
+    url.search = ''
+    url.hash = '#' + active.slug
+    window.history.replaceState({}, '', url.toString())
+    if (updated === roadmaps) setRoadmap(active)
+    else updateRoadmaps(updated, active)
+  }
+
+  // Decoding is async: the ref gives the import the latest state
+  const importSharedRef = useRef(importShared)
+  importSharedRef.current = importShared
+
   useEffect(() => {
     const param = getSharedParam()
     if (!param) return
-    void decodeSharedRoadmap(param).then((imported) => {
-      if (!imported) return
-      setRoadmaps((prev) => {
-        const without = prev.filter((r) => r.slug !== imported.slug)
-        const updated = [...without, imported]
-        save(updated)
-        return updated
-      })
-      setRoadmap(imported)
-      const url = new URL(window.location.href)
-      url.search = ''
-      url.hash = '#' + imported.slug
-      window.history.replaceState({}, '', url.toString())
+    void decodeSharedRoadmap(param).then((shared) => {
+      if (shared) importSharedRef.current(shared)
     })
   }, [])
 
