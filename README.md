@@ -140,6 +140,7 @@ Roadmaps can be shared as `.json` files:
 
 - **Export** — click the "Export" button in the top bar to download the current roadmap
 - **Import** — click "Import" and select a `.json` file; it will be validated and merged (upsert by slug)
+- **Copy link** — share a link that contains the roadmap; opening it never replaces a local roadmap: if one with the same slug exists, a separate copy is added
 
 See the [`examples/`](./examples/) directory for ready-to-import roadmaps.
 

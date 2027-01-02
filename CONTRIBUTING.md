@@ -91,7 +91,7 @@ DATABASE_URL=postgres://roadmaps:roadmaps@localhost:5432/roadmaps bun run test:e
 
 ### Writing tests
 
-Unit tests live in `server/api/openapi.test.ts`. Each test suite uses `beforeEach` to call `createTestApp()`, which:
+API tests live in `server/api/openapi.test.ts`, and client unit tests in `tests/` (no database needed). Each API test suite uses `beforeEach` to call `createTestApp()`, which:
 
 1. Connects to the test database (`createTestSql` from `server/__mocks__/pg-setup.ts`)
 2. Applies the schema (`applySchema`) — idempotent, safe to run repeatedly
