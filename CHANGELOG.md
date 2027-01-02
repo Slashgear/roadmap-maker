@@ -1,5 +1,11 @@
 # @slashgear/roadmap-maker
 
+## 1.13.4
+
+### Patch Changes
+
+- 004473a: fix: opening a share link no longer replaces a local roadmap with the same slug. The shared roadmap is added as a separate copy, and the import can be undone.
+
 ## 1.13.3
 
 ### Patch Changes
